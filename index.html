@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Photo Booth">
+<meta name="theme-color" content="#000000">
+<title>Photo Booth</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+/* Photo booth for iPhone + Canon SELPHY CP1500 (AirPrint). Single file, no dependencies. */
+:root{--pink:#ff3d8b;--dim:rgba(255,255,255,.62);--chip:rgba(255,255,255,.14);font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:14px;
+  padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px)}
+.hidden{display:none!important}
+.top{display:flex;align-items:center;gap:12px;width:100%;max-width:560px;flex:none}
+.icon{width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;flex:none}
+.icon svg{width:22px;height:22px}
+.seg{flex:1;display:flex;background:var(--chip);border-radius:12px;padding:3px}
+.seg button{flex:1;padding:9px 6px;border-radius:9px;font-weight:700;font-size:15px}
+.seg button.on{background:#fff;color:#000}
+.stage{position:relative;flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+#gl{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:18px;background:#111;display:block}
+#gl.mirror{transform:scaleX(-1)} /* rear camera facing guests: mirror the preview only, prints stay true */
+.count{position:absolute;inset:0;display:grid;place-items:center;font-size:min(46vw,220px);font-weight:900;text-shadow:0 6px 30px rgba(0,0,0,.55);pointer-events:none}
+.count.pop{animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(1.6);opacity:0}25%{transform:scale(1);opacity:1}100%{opacity:.85}}
+.pill{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:8px 16px;border-radius:99px;font-weight:700;white-space:nowrap}
+.startcam{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.filters{display:flex;gap:8px;overflow-x:auto;width:100%;padding:2px 4px;scrollbar-width:none;flex:none}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none;padding:10px 16px;border-radius:99px;background:var(--chip);font-weight:700;font-size:15px}
+.filters button.on{background:#fff;color:#000}
+.shutter{width:96px;height:96px;border-radius:50%;border:5px solid #fff;display:grid;place-items:center;flex:none}
+.shutter span{width:76px;height:76px;border-radius:50%;background:var(--pink);transition:transform .15s}
+.shutter:active span{transform:scale(.9)}
+.hint{font-size:13px;font-weight:700;color:var(--dim);margin-top:-6px}
+.busy .top,.busy .filters,.busy .shutter{opacity:.3;pointer-events:none}
+#resultImg{flex:1;min-height:0;max-width:100%;object-fit:contain;border-radius:6px;box-shadow:0 0 40px rgba(255,255,255,.14)}
+.big{width:100%;max-width:420px;padding:16px;border-radius:16px;background:var(--pink);font-size:22px;font-weight:800;flex:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;flex:none}
+.ghost{padding:12px 18px;border-radius:12px;background:var(--chip);font-weight:700}
+.note{font-size:14px;line-height:1.45;color:var(--dim);text-align:center;max-width:420px;margin:0}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.card{background:#1c1c1e;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px);display:grid;gap:16px}
+.card h2{margin:0;font-size:22px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1px solid #3a3a3c;background:#2c2c2e;color:#fff;-webkit-user-select:text;user-select:text}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s ease-out;z-index:4}
+#flash.on{opacity:1;transition:none}
+#video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;top:0;left:0}
+#printArea{display:none}
+@media print{
+  @page{size:4in 6in;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body>*{display:none!important}
+  #printArea{display:block!important}
+  #printArea img{display:block;width:4in;height:6in}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<main id="booth" class="screen">
+  <div class="top">
+    <button class="icon" id="flip" aria-label="Switch camera">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 0 1 14-4l2 2M20 14a8 8 0 0 1-14 4l-2-2"/><path d="M20 3v5h-5M4 21v-5h5"/></svg>
+    </button>
+    <div class="seg" id="layoutSeg">
+      <button data-l="single">Single</button>
+      <button data-l="strip">Photo Strip</button>
+    </div>
+    <button class="icon" id="gear" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    </button>
+  </div>
+
+  <div class="stage">
+    <canvas id="gl" width="720" height="514"></canvas>
+    <div class="count hidden" id="count"></div>
+    <div class="pill hidden" id="pill"></div>
+    <div class="startcam" id="startcam">
+      <div style="display:grid;gap:14px;justify-items:center">
+        <button class="big" id="startBtn">Tap to start the camera</button>
+        <p class="note" id="camErr">Allow camera access when Safari asks.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <button class="shutter" id="shutter" aria-label="Start a photo session"><span></span></button>
+  <div class="hint" id="hint">Tap to start</div>
+</main>
+
+<main id="review" class="screen hidden">
+  <img id="resultImg" alt="Your photo booth print">
+  <button class="big" id="printBtn">Print</button>
+  <p class="note">Choose the Canon SELPHY CP1500 and tap Print. iOS remembers it after the first time.</p>
+  <div class="row">
+    <button class="ghost" id="shareBtn">Share / Save</button>
+    <button class="ghost" id="newBtn">New Photo</button>
+  </div>
+</main>
+
+<div class="sheet hidden" id="sheet">
+  <div class="card">
+    <h2>Settings</h2>
+    <label>Caption on prints
+      <input id="capInput" maxlength="40" placeholder="e.g. Sarah's 30th">
+    </label>
+    <label>Countdown
+      <select id="cdSelect"></select>
+    </label>
+    <p class="note" style="text-align:left">The date prints under the caption. Leave the caption blank for just the date. The SELPHY must be on the same Wi-Fi as this phone.</p>
+    <button class="big" id="doneBtn">Done</button>
+  </div>
+</div>
+
+<div id="flash"></div>
+<div id="printArea"><img id="printImg" alt=""></div>
+<video id="video" playsinline muted autoplay></video>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const video = $('video');
+
+// ---------- settings & layout ----------
+const FILTERS = [['normal','Normal'],['noir','Noir'],['vintage','Vintage'],['chrome','Chrome'],['instant','Instant'],
+  ['pop','Pop'],['comic','Comic'],['thermal','Thermal'],['xray','X-Ray'],['pixel','8-Bit'],['dreamy','Dreamy'],
+  ['bulge','Bulge'],['pinch','Pinch'],['twirl','Twirl']];
+// 4x6" at 300 dpi = 1200 x 1800. Single: 1100x1520 photo + caption band. Strip: two 2x6" strips of 4 (528x376 each).
+const LAYOUTS = { single:{shots:1, w:1100, h:1520}, strip:{shots:4, w:528, h:376} };
+
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem('booth.'+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem('booth.'+k, JSON.stringify(v)); }catch(e){} }
+};
+const state = {
+  layout: store.get('layout','strip'), filter: store.get('filter','normal'),
+  caption: store.get('caption','Photo Booth'), countdown: store.get('countdown',3),
+  facing: store.get('facing','environment'), stream: null, busy: false, resultFile: null, resultURL: '', idle: null
+};
+if (!LAYOUTS[state.layout]) state.layout = 'strip';
+if (state.facing !== 'user') state.facing = 'environment';
+if (!FILTERS.some(f => f[0] === state.filter)) state.filter = 'normal';
+
+// ---------- WebGL filters ----------
+const gl = $('gl').getContext('webgl', { preserveDrawingBuffer: true, premultipliedAlpha: false });
+const VS = `attribute vec2 a; varying vec2 v;
+void main(){ v = vec2(a.x*0.5+0.5, 0.5-a.y*0.5); gl_Position = vec4(a,0.0,1.0); }`;
+const FS = `precision highp float;
+varying vec2 v; uniform sampler2D t; uniform vec2 off, sc, res; uniform float mir, f;
+const vec3 L = vec3(0.299,0.587,0.114);
+vec3 S(vec2 p){ p = clamp(p,0.0,1.0); if(mir>0.5) p.x = 1.0-p.x; return texture2D(t, off + p*sc).rgb; }
+vec3 sat(vec3 c, float s){ return mix(vec3(dot(c,L)), c, s); }
+void main(){
+  vec2 p = v; float asp = res.x/res.y;
+  if(f>10.5){
+    vec2 d = p-0.5; d.x *= asp; float R = 0.5*min(asp,1.0); float r = length(d);
+    if(r<R && r>0.0){
+      float k = r/R;
+      if(f<11.5) d *= pow(k,0.6);
+      else if(f<12.5) d *= pow(k,-0.4);
+      else { float an=(1.0-k)*(1.0-k)*3.0; float cs=cos(an), sn=sin(an); d = vec2(d.x*cs-d.y*sn, d.x*sn+d.y*cs); }
+    }
+    d.x /= asp; p = d+0.5;
+  }
+  if(f>8.5 && f<9.5){ float b = min(res.x,res.y)/28.0; p = (floor(p*res/b)+0.5)*b/res; }
+  vec3 c = S(p); float l = dot(c,L);
+  if(f>0.5 && f<1.5){ c = vec3(smoothstep(0.05,0.95,l)); }
+  else if(f<2.5 && f>1.5){ vec3 s = vec3(dot(c,vec3(.393,.769,.189)),dot(c,vec3(.349,.686,.168)),dot(c,vec3(.272,.534,.131)));
+    c = mix(c,s,0.85); float vg = smoothstep(0.85,0.25,length(v-0.5)*1.2); c *= mix(0.35,1.0,vg); }
+  else if(f<3.5 && f>2.5){ c = sat((c-0.5)*1.25+0.5,1.3); }
+  else if(f<4.5 && f>3.5){ c = sat(c,0.8)*vec3(1.06,1.0,0.86)+vec3(0.04,0.03,0.0); c = mix(vec3(0.08,0.06,0.07),vec3(0.96,0.95,0.9),c); }
+  else if(f<5.5 && f>4.5){ c = sat((c-0.5)*1.15+0.52,1.8); }
+  else if(f<6.5 && f>5.5){ vec2 e = 1.5/res;
+    float gx = dot(S(p+vec2(e.x,0.0)),L)-dot(S(p-vec2(e.x,0.0)),L);
+    float gy = dot(S(p+vec2(0.0,e.y)),L)-dot(S(p-vec2(0.0,e.y)),L);
+    float edge = smoothstep(0.08,0.22,length(vec2(gx,gy)));
+    c = floor(sat(c,1.5)*4.0+0.5)/4.0; c = mix(c, vec3(0.05), edge); }
+  else if(f<7.5 && f>6.5){ vec3 c0=vec3(0.05,0.0,0.35), c1=vec3(0.75,0.0,0.6), c2=vec3(1.0,0.25,0.0), c3=vec3(1.0,0.9,0.1);
+    if(l<0.25) c = mix(c0,c1,l/0.25); else if(l<0.5) c = mix(c1,c2,(l-0.25)/0.25);
+    else if(l<0.75) c = mix(c2,c3,(l-0.5)/0.25); else c = mix(c3,vec3(1.0),(l-0.75)/0.25); }
+  else if(f<8.5 && f>7.5){ float i = 1.0-l; c = vec3(i*0.85,i*0.95,i)*1.1; }
+  else if(f<10.5 && f>9.5){ vec3 g = vec3(0.0);
+    for(int i=0;i<8;i++){ float an = float(i)*0.785398; g += S(p+vec2(cos(an),sin(an))*0.025*vec2(1.0/asp,1.0)); }
+    g /= 8.0; c = sat(mix(c,g,0.45)+g*0.25, 1.1); }
+  gl_FragColor = vec4(clamp(c,0.0,1.0),1.0);
+}`;
+const U = {};
+let tex = null;
+function setupGL(){
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  for (const n of ['t','off','sc','res','mir','f']) U[n] = gl.getUniformLocation(prog, n);
+  gl.uniform1i(U.t, 0);
+}
+
+// Draws the current video frame, center-cropped to w:h, filtered, into the GL canvas at w x h pixels.
+function draw(w, h){
+  const vw = video.videoWidth, vh = video.videoHeight;
+  if (!vw || video.readyState < 2) return false;
+  const cv = gl.canvas;
+  if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+  gl.viewport(0, 0, w, h);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video);
+  const a = w / h; let sx = 1, sy = 1;
+  if (vw / vh > a) sx = a * vh / vw; else sy = (vw / vh) / a;
+  gl.uniform2f(U.off, (1 - sx) / 2, (1 - sy) / 2); gl.uniform2f(U.sc, sx, sy); gl.uniform2f(U.res, w, h);
+  gl.uniform1f(U.mir, state.facing === 'user' ? 1 : 0);
+  gl.uniform1f(U.f, FILTERS.findIndex(x => x[0] === state.filter));
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  return true;
+}
+function previewSize(){ const L = LAYOUTS[state.layout]; return [720, Math.round(720 * L.h / L.w)]; }
+function loop(){ const [w, h] = previewSize(); draw(w, h); requestAnimationFrame(loop); }
+
+function capture(){
+  const L = LAYOUTS[state.layout];
+  draw(L.w, L.h);
+  const c = document.createElement('canvas'); c.width = L.w; c.height = L.h;
+  c.getContext('2d').drawImage(gl.canvas, 0, 0);
+  return c;
+}
+
+// ---------- camera ----------
+async function startCamera(){
+  const err = $('camErr');
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    err.textContent = 'Camera not available. Open this page in Safari from an https:// address.'; return;
+  }
+  if (state.stream) state.stream.getTracks().forEach(t => t.stop());
+  try{
+    const s = await navigator.mediaDevices.getUserMedia({ audio:false,
+      video:{ facingMode: state.facing, width:{ ideal:1920 }, height:{ ideal:1920 } } });
+    state.stream = s; video.srcObject = s; await video.play();
+    $('gl').classList.toggle('mirror', state.facing === 'environment');
+    $('startcam').classList.add('hidden');
+  }catch(e){
+    err.textContent = 'Camera blocked. In Settings → Apps → Safari → Camera, choose Allow, then reload. (' + e.name + ')';
+  }
+}
+
+// ---------- sound, flash, screen awake ----------
+let ac = null;
+function audio(){
+  if (!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){} }
+  if (ac && ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function beep(freq, dur){
+  const a = audio(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(); o.frequency.value = freq;
+  g.gain.setValueAtTime(0.2, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + dur);
+  o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + dur);
+}
+function shutterSound(){
+  const a = audio(); if (!a) return;
+  const n = Math.floor(a.sampleRate * 0.08), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+  const s = a.createBufferSource(), g = a.createGain(); s.buffer = b; g.gain.value = 0.5;
+  s.connect(g); g.connect(a.destination); s.start();
+}
+function flash(){ const f = $('flash'); f.classList.add('on'); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.remove('on'))); }
+async function stayAwake(){ try{ if ('wakeLock' in navigator && document.visibilityState === 'visible') await navigator.wakeLock.request('screen'); }catch(e){} }
+
+// ---------- session ----------
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function shoot(){
+  if (state.busy || !state.stream) return;
+  state.busy = true; document.body.classList.add('busy'); $('hint').textContent = 'Smile!';
+  const L = LAYOUTS[state.layout], shots = [], count = $('count'), pill = $('pill');
+  for (let i = 0; i < L.shots; i++){
+    if (L.shots > 1){ pill.textContent = `Photo ${i + 1} of ${L.shots}`; pill.classList.remove('hidden'); }
+    for (let n = state.countdown; n >= 1; n--){
+      count.textContent = n; count.classList.remove('hidden', 'pop'); void count.offsetWidth; count.classList.add('pop');
+      beep(880, 0.08); await sleep(1000);
+    }
+    count.classList.add('hidden');
+    shots.push(capture()); shutterSound(); flash();
+    if (i < L.shots - 1) await sleep(900);
+  }
+  pill.classList.add('hidden');
+  showResult(compose(shots));
+  state.busy = false; document.body.classList.remove('busy'); $('hint').textContent = 'Tap to start';
+}
+
+// ---------- print layout (1200 x 1800 = 4x6" @ 300 dpi) ----------
+function setFont(x, text, size, weight, maxW){
+  let s = size;
+  do { x.font = `${weight} ${s}px ui-rounded, "SF Pro Rounded", system-ui, sans-serif`; s -= 2; }
+  while (x.measureText(text).width > maxW && s > 12);
+}
+function footer(x, fx, fy, fw, fh, cap, date, cs, ds){
+  x.textAlign = 'center'; x.textBaseline = 'middle'; const cx = fx + fw / 2;
+  if (!cap){ x.fillStyle = '#1f1f1f'; setFont(x, date, ds * 1.3, 600, fw - 20); x.fillText(date, cx, fy + fh / 2); return; }
+  x.fillStyle = '#1f1f1f'; setFont(x, cap, cs, 800, fw - 20); x.fillText(cap, cx, fy + fh * 0.38);
+  x.fillStyle = '#737373'; setFont(x, date, ds, 500, fw - 20); x.fillText(date, cx, fy + fh * 0.72);
+}
+function compose(shots){
+  const c = document.createElement('canvas'); c.width = 1200; c.height = 1800;
+  const x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 1200, 1800);
+  const date = new Date().toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' });
+  const cap = state.caption.trim();
+  if (state.layout === 'single'){
+    x.drawImage(shots[0], 50, 50, 1100, 1520);
+    footer(x, 0, 1570, 1200, 230, cap, date, 64, 34);
+  } else {
+    for (let s = 0; s < 2; s++){
+      const x0 = s * 600;
+      shots.forEach((sh, i) => x.drawImage(sh, x0 + 36, 36 + i * (376 + 20), 528, 376));
+      footer(x, x0 + 12, 1600, 576, 200, cap, date, 40, 26);
+    }
+    x.strokeStyle = '#bfbfbf'; x.lineWidth = 2; x.beginPath();
+    x.moveTo(600, 0); x.lineTo(600, 22); x.moveTo(600, 1778); x.lineTo(600, 1800); x.stroke();
+  }
+  return c;
+}
+
+// ---------- review / print / share ----------
+function showResult(c){
+  state.resultURL = c.toDataURL('image/jpeg', 0.95);
+  $('resultImg').src = state.resultURL; $('printImg').src = state.resultURL;
+  state.resultFile = null;
+  c.toBlob(b => { if (b) state.resultFile = new File([b], 'photo-booth.jpg', { type:'image/jpeg' }); }, 'image/jpeg', 0.95);
+  $('booth').classList.add('hidden'); $('review').classList.remove('hidden');
+  resetIdle();
+}
+function newPhoto(){
+  clearTimeout(state.idle);
+  $('review').classList.add('hidden'); $('booth').classList.remove('hidden');
+}
+function resetIdle(){ clearTimeout(state.idle); state.idle = setTimeout(newPhoto, 90000); } // back to camera after 90s
+$('printBtn').onclick = () => { resetIdle(); window.print(); };
+$('shareBtn').onclick = () => {
+  resetIdle();
+  const f = state.resultFile;
+  if (f && navigator.canShare && navigator.canShare({ files:[f] })){
+    navigator.share({ files:[f] }).catch(() => {});
+  } else {
+    const a = document.createElement('a'); a.href = state.resultURL; a.download = 'photo-booth.jpg'; a.click();
+  }
+};
+$('newBtn').onclick = newPhoto;
+
+// ---------- controls ----------
+function renderControls(){
+  $('filters').innerHTML = FILTERS.map(([id, name]) =>
+    `<button data-f="${id}" class="${id === state.filter ? 'on' : ''}">${name}</button>`).join('');
+  for (const b of $('layoutSeg').children) b.classList.toggle('on', b.dataset.l === state.layout);
+}
+$('filters').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.filter = b.dataset.f; store.set('filter', state.filter); renderControls();
+};
+$('layoutSeg').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  state.layout = b.dataset.l; store.set('layout', state.layout); renderControls();
+};
+$('flip').onclick = () => { state.facing = state.facing === 'user' ? 'environment' : 'user'; store.set('facing', state.facing); startCamera(); };
+$('startBtn').onclick = () => { audio(); stayAwake(); startCamera(); };
+$('shutter').onclick = () => { audio(); stayAwake(); shoot(); };
+
+$('cdSelect').innerHTML = Array.from({ length:10 }, (_, i) => `<option value="${i + 1}">${i + 1} second${i ? 's' : ''}</option>`).join('');
+$('gear').onclick = () => {
+  $('capInput').value = state.caption; $('cdSelect').value = String(state.countdown);
+  $('sheet').classList.remove('hidden');
+};
+$('doneBtn').onclick = () => {
+  state.caption = $('capInput').value; state.countdown = Number($('cdSelect').value) || 3;
+  store.set('caption', state.caption); store.set('countdown', state.countdown);
+  $('sheet').classList.add('hidden');
+};
+$('sheet').onclick = e => { if (e.target.id === 'sheet') $('doneBtn').onclick(); };
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  stayAwake();
+  if (state.stream && state.stream.getVideoTracks().every(t => t.readyState === 'ended')) startCamera();
+});
+
+// ---------- go ----------
+renderControls();
+if (!gl){ $('camErr').textContent = 'This browser does not support WebGL, which the filters need.'; }
+else {
+  try { setupGL(); requestAnimationFrame(loop); }
+  catch(e){ $('camErr').textContent = 'Filter setup failed: ' + e.message; }
+}
+}
+</script>
+</body>
+</html>
